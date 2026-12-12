@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODIES - Checkout</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:linear-gradient(135deg,#171923,#292d3a);color:white;min-height:100vh}
+header{background:#080808;padding:22px 8%;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#ff6545;font-size:26px;font-weight:bold}
+header a{color:white;text-decoration:none}
+.container{max-width:650px;margin:40px auto;padding:25px;background:#343746;border:1px solid #555b70;border-radius:15px}
+h1{text-align:center;margin-bottom:25px}
+h1 span,h2{color:#ff6545}
+h2{margin:22px 0 15px}
+.food-box{background:#292d3a;padding:18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.quantity{display:flex;align-items:center;gap:12px}
+button{background:#ff6545;color:white;border:0;padding:10px 15px;border-radius:20px;cursor:pointer}
+input:not([type=radio]),textarea{width:100%;padding:13px;margin:8px 0 15px;background:#292d3a;border:1px solid #555b70;border-radius:7px;color:white}
+textarea{height:90px}
+.payment{background:#292d3a;padding:15px;border-radius:10px}
+.payment label{display:block;padding:10px 0}
+.payment input{margin-right:10px}
+.total{text-align:right;color:#ff6545;font-size:24px;font-weight:bold;margin:22px 0}
+.place{width:100%;padding:15px;font-size:17px;font-weight:bold}
+.back{display:block;text-align:center;color:#ff6545;margin-top:20px;text-decoration:none}
+@media(max-width:600px){.container{margin:20px 12px;padding:18px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🍔 FOODIES</div>
+<a href="menu.html">← Back to Menu</a>
+</header>
+
+<div class="container">
+
+<h1>Foodie <span>Checkout</span></h1>
+
+<h2>Your Food</h2>
+
+<div class="food-box">
+<div>
+<h3 id="foodName">Food</h3>
+<p>₹<span id="foodPrice">0</span> per item</p>
+</div>
+
+<div class="quantity">
+<button type="button" onclick="changeQty(-1)">−</button>
+<strong id="qty">1</strong>
+<button type="button" onclick="changeQty(1)">+</button>
+</div>
+</div>
+
+<h2>Delivery Details</h2>
+
+<form id="orderForm">
+
+<input id="customer" type="text" placeholder="Full Name" required>
+
+<input id="mobile" type="tel" placeholder="10 Digit Mobile Number" pattern="[0-9]{10}" maxlength="10" required>
+
+<textarea id="address" placeholder="Complete Delivery Address" required></textarea>
+
+<h2>Payment Method</h2>
+
+<div class="payment">
+<label><input type="radio" name="payment" value="Cash on Delivery" required> Cash on Delivery</label>
+<label><input type="radio" name="payment" value="UPI"> UPI</label>
+<label><input type="radio" name="payment" value="Debit/Credit Card"> Debit / Credit Card</label>
+</div>
+
+<div class="total">Total: ₹<span id="total">0</span></div>
+
+<button type="submit" class="place">PLACE ORDER</button>
+
+</form>
+
+<a class="back" href="menu.html">Continue Shopping</a>
+
+</div>
+
+<script>
+let name = localStorage.getItem("foodName");
+let price = Number(localStorage.getItem("foodPrice"));
+let qty = 1;
+
+if(!name || price <= 0){
+ document.getElementById("foodName").innerText="No Food Selected";
+ document.querySelector(".place").disabled=true;
+}else{
+ document.getElementById("foodName").innerText=name;
+ document.getElementById("foodPrice").innerText=price;
+}
+
+function updateTotal(){
+ document.getElementById("qty").innerText=qty;
+ document.getElementById("total").innerText=price*qty;
+}
+
+function changeQty(n){
+ qty=Math.max(1,qty+n);
+ updateTotal();
+}
+
+updateTotal();
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(!name || price<=0){
+  alert("Please select food from Menu.");
+  return;
+ }
+
+ let payment=document.querySelector('input[name="payment"]:checked');
+
+ if(!payment){
+  alert("Select payment method");
+  return;
+ }
+
+ alert(
+  "ORDER CONFIRMED! 🎉\n\n"+
+  "Name: "+document.getElementById("customer").value+
+  "\nFood: "+name+
+  "\nQuantity: "+qty+
+  "\nTotal: ₹"+(price*qty)+
+  "\nMobile: "+document.getElementById("mobile").value+
+  "\nAddress: "+document.getElementById("address").value+
+  "\nPayment: "+payment.value
+ );
+
+ localStorage.removeItem("foodName");
+ localStorage.removeItem("foodPrice");
+ window.location.href="menu.html";
+});
+</script>
+
+</body>
+</html>

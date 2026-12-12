@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODIES | Menu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #171923, #292d3a);
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    background: #080808;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #ff6545;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ff6545;
+}
+
+.heading {
+    text-align: center;
+    margin: 65px 0 40px;
+}
+
+.heading h4 {
+    color: #ff6545;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.heading h1 {
+    font-size: 38px;
+}
+
+.heading h1 span {
+    color: #ff6545;
+}
+
+.heading p {
+    color: #ff6545;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.menu-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: #343746;
+    border: 1px solid #44495a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff6545;
+}
+
+.food-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.food-info {
+    padding: 18px;
+}
+
+.food-info h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.food-info p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.price {
+    color: #ff6545;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.order-btn {
+    background: #ff6545;
+    color: white;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.order-btn:hover {
+    background: #e94d30;
+}
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    margin-top: 60px;
+}
+
+footer span {
+    color: #ff6545;
+}
+
+@media(max-width: 800px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 8px;
+        display: inline-block;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍔 FOODIES</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h4>FRESH & DELICIOUS</h4>
+    <h1>Explore Our <span>Menu</span></h1>
+    <p>MADE WITH LOVE ❤️</p>
+</section>
+
+<section class="menu-container">
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Cheese Burger">
+        <div class="food-info">
+            <h2>Cheese Burger</h2>
+            <p>Juicy burger with fresh cheese.</p>
+            <div class="bottom">
+                <span class="price">₹99</span>
+                <button class="order-btn" onclick="order('Cheese Burger',99)">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700" alt="Italian Pizza">
+        <div class="food-info">
+            <h2>Italian Pizza</h2>
+            <p>Fresh pizza with extra cheese.</p>
+            <div class="bottom">
+                <span class="price">₹199</span>
+                <button class="order-btn" onclick="order('Italian Pizza',199)">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700" alt="French Fries">
+        <div class="food-info">
+            <h2>French Fries</h2>
+            <p>Crispy and golden fries.</p>
+            <div class="bottom">
+                <span class="price">₹79</span>
+                <button class="order-btn" onclick="order('French Fries',79)">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700" alt="Cheese Sandwich">
+        <div class="food-info">
+            <h2>Cheese Sandwich</h2>
+            <p>Fresh and tasty cheese sandwich.</p>
+            <div class="bottom">
+                <span class="price">₹89</span>
+                <button class="order-btn" onclick="order('Cheese Sandwich',89)">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700" alt="Paneer Tikka">
+        <div class="food-info">
+            <h2>Paneer Tikka</h2>
+            <p>Spicy and delicious paneer tikka.</p>
+            <div class="bottom">
+                <span class="price">₹149</span>
+                <button class="order-btn" onclick="order('Paneer Tikka',149)">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Cold Coffee">
+        <div class="food-info">
+            <h2>Cold Coffee</h2>
+            <p>Chilled and creamy cold coffee.</p>
+            <div class="bottom">
+                <span class="price">₹89</span>
+                <button class="order-btn" onclick="order('Cold Coffee',89)">Order Now</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 <span>FOODIES</span> | All Rights Reserved
+</footer>
+
+<script>
+function order(name, price) {
+
+    localStorage.setItem("foodName", name);
+    localStorage.setItem("foodPrice", price);
+
+    window.location.href = "checkout.html";
+
+}
+</script>
+
+</body>
+</html>
